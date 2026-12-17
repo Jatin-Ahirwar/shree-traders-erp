@@ -6,14 +6,22 @@ const errorMiddleware = (err, req, res, next) => {
   let errors = err.errors || [];
 
   // Handle known database errors
-  if (err.name === "CastError") {
-    statusCode = 400;
-    message = "Invalid resource information";
-  }
-
   if (err.code === 11000) {
+    const field = Object.keys(err.keyPattern || {})[0];
+
+    const messages = {
+      gstin:
+        "A customer with this GSTIN already exists. Please use a different GSTIN.",
+      phone: "This phone number is already registered with another customer.",
+      email: "This email address is already registered with another customer.",
+    };
+
     statusCode = 409;
-    message = "A record with this information already exists";
+    message =
+      messages[field] ||
+      "This customer already exists. Please check the details and try again.";
+
+    errors = [];
   }
 
   if (err.name === "ValidationError") {

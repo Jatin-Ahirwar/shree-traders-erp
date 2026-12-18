@@ -3,6 +3,7 @@ const cors = require("cors");
 
 const authRoutes = require("./routes/authRoutes");
 const customerRoutes = require("./routes/customerRoutes");
+const productRoutes = require("./routes/productRoutes");
 
 const ApiError = require("./utils/ApiError");
 const errorMiddleware = require("./middleware/errorMiddleware");
@@ -47,6 +48,7 @@ app.get("/api/health", (req, res) => {
 // API routes
 app.use("/api/auth", authRoutes);
 app.use("/api/customers", customerRoutes);
+app.use("/api/products", productRoutes);
 
 // 404 handler
 app.use((req, res, next) => {
